@@ -1,0 +1,10 @@
+[package]
+name = "cpp-holder-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of a C++ Holder library"
+license = "MIT"
+
+[dependencies]
+cpp-holder-sys = { path = "../cpp-holder-sys" }
+
