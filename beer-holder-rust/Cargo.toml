@@ -1,0 +1,9 @@
+[package]
+name = "beer-holder-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Rust holder specialization for holding beers"
+license = "MIT"
+
+[dependencies]
+holder-sys = {path = "../holder-sys"}

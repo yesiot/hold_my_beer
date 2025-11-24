@@ -1,5 +1,5 @@
 [package]
-name = "cpp-holder-sys"
+name = "holder-sys"
 version = "0.1.0"
 edition = "2021"
 description = "Rust wrapper around a C++ Holder library"

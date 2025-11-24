@@ -1,0 +1,3 @@
+[workspace]
+members = ["holder-sys", "beer-holder-rust", "hold-my-beer"]
+resolver = "2"
