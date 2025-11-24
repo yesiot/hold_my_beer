@@ -30,5 +30,7 @@ impl Drinkable for Beer {
 fn main() {
     hold_and_drink_good(Box::new(Beer::new("Quantum Ale", 1.5)));
 
+    std::thread::sleep(std::time::Duration::from_secs(5));
+
     hold_and_drink_bad(Box::new(Beer::new("Null Pint Exception", 1.5)));
 }

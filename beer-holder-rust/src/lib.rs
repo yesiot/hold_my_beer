@@ -4,12 +4,19 @@ pub trait Drinkable {
 
 unsafe extern "C" fn drink(data_ptr: *mut ::std::os::raw::c_void) {
     assert!(!data_ptr.is_null());
-    let boxed_trait_object: Box<Box<dyn Drinkable>> =
-        Box::from_raw(data_ptr as *mut Box<dyn Drinkable>);
+    println!("Drinking beer...");
+
+    // Convert C ptr back to raw
+    let raw_ptr = data_ptr as *mut Box<dyn Drinkable>;
+
+    // Convert raw to Drinkable
+    let boxed_trait_object: Box<Box<dyn Drinkable>> = Box::from_raw(raw_ptr);
     boxed_trait_object.drink();
 }
 
 pub fn hold_and_drink_good(beer: Box<dyn Drinkable>) {
+    println!("Holding beer...");
+
     // Need to put in another Box to make it normal pointer
     let boxed_trait_object: Box<Box<dyn Drinkable>> = Box::new(beer);
 
@@ -25,6 +32,8 @@ pub fn hold_and_drink_good(beer: Box<dyn Drinkable>) {
 }
 
 pub fn hold_and_drink_bad(beer: Box<dyn Drinkable>) {
+    println!("Holding beer...");
+
     // Convert box to raw
     let beer_ptr = Box::into_raw(beer);
 

@@ -18,8 +18,8 @@ public:
     }
 
     ~ThreadHandler() {
+        std::cout << "[CPP] Wait for threads to finish" << std::endl;
         for(auto& thread : m_threads) {
-            std::cout << "Wait for threads to finish" << std::endl;
             thread.join();
         }
     }
@@ -34,12 +34,12 @@ static ThreadHandler thread_handler;
 void Hold(CallbackType callback, void* data_ptr) {
 
     assert(callback);
-    std::cout << "Starting callback thread." << *((uint32_t*)data_ptr) << std::endl;
+    std::cout << "[CPP] Starting callback thread. Ptr addr: " << *((uint64_t*)data_ptr) << std::endl;
 
     thread_handler.AddThread(std::move(std::thread([callback, data_ptr]() {
-        std::cout << "Wait..." << std::endl;
+        std::cout << "[CPP] Wait..." << std::endl;
         std::this_thread::sleep_for(std::chrono::seconds(3));
-        std::cout << "Call callback" << std::endl;
+        std::cout << "[CPP] Call callback" << std::endl;
         callback(data_ptr);
     })));
 }
